@@ -4,6 +4,7 @@ import GlassCard from '../components/GlassCard'
 import SourceCard from '../components/SourceCard'
 import TrustChart from '../components/TrustChart'
 import LoadingSpinner from '../components/LoadingSpinner'
+import RecommendationBanner from '../components/RecommendationBanner'
 import { uploadCsv } from '../services/api'
 
 /**
@@ -141,6 +142,9 @@ export default function CsvModePage() {
                             🔄 New Analysis
                         </button>
                     </div>
+
+                    {/* System Recommendation */}
+                    <RecommendationBanner interpretations={results.interpretations} />
 
                     {/* Source cards */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

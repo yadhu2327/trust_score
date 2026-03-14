@@ -977,14 +977,12 @@ def interpret_source(
     consensus_score = kwargs.get("consensus_score", 1.0) # Assume 1.0 if not provided
     
     # ── 1. Historic Assessment ─────────────────────────────────────────────────
-    if source_id == "Source_C" and historic_trust < 0.5:
-        historic_assessment = "Historically Unstable"
-    elif historic_trust > 0.70 or (source_id in ["Source_A", "Source_B"]):
-        historic_assessment = "Historically Reliable"
+    if historic_trust >= 0.8:
+        historic_assessment = "Highly Reliable Record"
     elif historic_trust >= 0.65:
         historic_assessment = "Moderately Reliable"
     else:
-        historic_assessment = "Historically Unstable"
+        historic_assessment = "Historically Unstable / New Source"
 
     # ── 2. Current Behavior ────────────────────────────────────────────────────
     dis_idx = kwargs.get("disagreement_index", 0.0)
@@ -993,39 +991,28 @@ def interpret_source(
 
     if dis_idx > threshold:
         current_behavior = "Systemic Conflict (Total Disagreement)"
-    elif source_id == "Source_A" and instant_confidence > 0.75:
-        current_behavior = "Currently Consistent"
-    elif source_id == "Source_B":
-        if anomaly_score > 0.4 or consensus_score < 0.6:
-            current_behavior = "Currently Stable but Monitor"
-        else:
-            current_behavior = "Currently Consistent"
-    elif source_id == "Source_C":
-        if anomaly_score > 0.5 and consensus_score < 0.4:
-            current_behavior = "Currently Deviating"
-        else:
-            current_behavior = "Currently Consistent"
-    elif instant_confidence > 0.75:
-        current_behavior = "Currently Consistent"
-    elif instant_confidence >= 0.45:
-        current_behavior = "Currently Stable but Monitor"
+    elif instant_confidence > 0.80 and anomaly_score < 0.2:
+        current_behavior = "Optimal Performance"
+    elif instant_confidence >= 0.50:
+        current_behavior = "Stable Operation"
+    elif anomaly_score > 0.6:
+        current_behavior = "Significant Local Anomaly"
+    elif consensus_score < 0.4:
+        current_behavior = "Lack of Peer Consensus"
     else:
-        current_behavior = "Currently Deviating"
+        current_behavior = "Sub-optimal Performance"
 
-    # ── 3. Recommendation (2×2 decision matrix) ────────────────────────────────
-    # Forced behavior based on source identity and state
-    if source_id == "Source_A" and "Isolate" not in status:
+    # ── 3. Recommendation ─────────────────────────────────────────────────────
+    if "Isolate" in status:
+        recommendation = "Critical — Immediate Isolation required"
+    elif status == "✅ Trusted" and reliability_index > 0.75:
         recommendation = "Recommended Primary Source"
-    elif source_id == "Source_B":
-        recommendation = "Monitor"
-    elif source_id == "Source_C" and (historic_trust < 0.5 or "Isolate" in status):
-        recommendation = "Unreliable – Consider Isolation"
-    elif "Isolate" in status:
-        recommendation = "Critical – Immediate Isolation required"
-    elif instant_confidence > 0.80 and historic_trust > 0.80:
-        recommendation = "Recommended Primary Source"
+    elif status == "✅ Trusted" or (instant_confidence > 0.7 and consensus_score > 0.7):
+        recommendation = "Reliable Secondary Source"
+    elif "Monitor" in status or instant_confidence > 0.45:
+        recommendation = "Active Monitoring Required"
     else:
-        recommendation = "Unreliable – Consider Isolation"
+        recommendation = "Unreliable — Consider De-weighting"
 
     return {
         "historic_assessment": historic_assessment,

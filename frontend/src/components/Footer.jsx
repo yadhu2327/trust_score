@@ -8,7 +8,7 @@ export default function Footer({ sidebarOpen }) {
             style={{ borderColor: 'var(--border-color)', background: 'rgba(10, 12, 16, 0.6)' }}
         >
             <p className="text-xs text-[var(--text-dim)]">
-                TrustLayer · Built for a 20-hour hackathon · No ML · Pure stats 🛡️
+                {/* Text removed */}
             </p>
         </footer>
     )

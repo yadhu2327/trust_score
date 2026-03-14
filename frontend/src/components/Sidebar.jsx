@@ -77,17 +77,7 @@ export default function Sidebar({ isOpen, onClose }) {
                     ))}
                 </nav>
 
-                {/* Bottom info */}
-                <div className="px-5 py-4 border-t" style={{ borderColor: 'var(--border-color)' }}>
-                    <div className="glass-card !p-3 !rounded-lg" style={{ transform: 'none', boxShadow: 'none' }}>
-                        <p className="text-xs font-semibold text-[var(--text-dim)]">
-                            🛡️ No ML · Pure Stats
-                        </p>
-                        <p className="text-[10px] text-[var(--text-dim)] mt-1">
-                            Statistical Trust Scoring v2.0
-                        </p>
-                    </div>
-                </div>
+
             </aside>
         </>
     )

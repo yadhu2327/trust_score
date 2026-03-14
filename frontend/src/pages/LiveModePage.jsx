@@ -3,6 +3,7 @@ import { Play, Square, RotateCcw, Radio, Zap } from 'lucide-react'
 import GlassCard from '../components/GlassCard'
 import SourceCard from '../components/SourceCard'
 import TrustChart from '../components/TrustChart'
+import RecommendationBanner from '../components/RecommendationBanner'
 import { getBtcPrice, processTick, resetEngine } from '../services/api'
 
 /**
@@ -191,6 +192,9 @@ export default function LiveModePage() {
                     </GlassCard>
                 </div>
             )}
+
+            {/* System Recommendation */}
+            <RecommendationBanner interpretations={latestSources} />
 
             {/* Source Cards */}
             {Object.keys(latestSources).length > 0 && (
